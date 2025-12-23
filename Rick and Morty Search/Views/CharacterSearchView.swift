@@ -17,9 +17,17 @@ struct CharacterSearchView: View {
             Group {
                 if viewModel.isLoading && viewModel.characters.isEmpty {
                     ProgressView("Loading...")
+                } else if viewModel.characters.isEmpty && !searchText.isEmpty {
+                    ContentUnavailableView(
+                        "No results",
+                        systemImage: "magnifyingglass",
+                        description: Text("Character not found. Try another name.")
+                        )
                 } else {
                     List(viewModel.characters, id: \.id) { character in
-                        NavigationLink(destination: CharacterDetailView(character: character)) {
+                        NavigationLink(destination: {
+                            CharacterDetailView(viewModel: .init(character: character))
+                        }) {
                             VStack(alignment: .leading) {
                                 Text(character.name)
                                     .font(.headline)
@@ -42,7 +50,6 @@ struct CharacterSearchView: View {
                 await viewModel.load(name: searchText)
             }
         }
-        .padding()
     }
     
 }

@@ -1,4 +1,3 @@
-
 //
 //  CharacterDetailView.swift
 //  Rick and Morty Search
@@ -10,21 +9,39 @@ import SwiftUI
 
 struct CharacterDetailView: View {
     
-    let character: Character
+    @ObservedObject var viewModel: CharacterDetailViewModel
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text(character.name)
-                    .font(.largeTitle)
-                    .bold()
+                CharacterImageView(imageURLString: viewModel.image)
+                    .frame(width: 300, height: 300)
+                
+                Text("Species: \(viewModel.species)")
+                    .font(.subheadline)
+                
+                Text("Status: \(viewModel.status)")
+                    .font(.subheadline)
+                
+                Text("Origin: \(viewModel.origin)")
+                    .font(.subheadline)
+                
+                if let type = viewModel.type {
+                    Text("Type: \(type)")
+                        .font(.subheadline)
+                }
+                
+                if let createdDate = viewModel.createdFormatted {
+                    Text("Created Date: \(createdDate)")
+                        .font(.subheadline)
+                }
 
                 Spacer()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
         }
-        .navigationTitle(character.name)
+        .navigationTitle(viewModel.name)
         .navigationBarTitleDisplayMode(.inline)
     }
     
