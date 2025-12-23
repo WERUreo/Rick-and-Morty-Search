@@ -14,7 +14,11 @@ final class CharacterSearchViewModel: ObservableObject {
     @Published var characters: [Character] = []
     @Published var isLoading: Bool = false
     
-    let networkService = NetworkService()
+    private let networkService: NetworkService
+    
+    init(service: NetworkService = NetworkService()) {
+        self.networkService = service
+    }
     
     func load(name: String? = nil) async {
         

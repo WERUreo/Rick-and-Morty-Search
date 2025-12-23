@@ -28,11 +28,11 @@ struct CharacterSearchView: View {
                         NavigationLink(destination: {
                             CharacterDetailView(viewModel: .init(character: character))
                         }) {
-                            VStack(alignment: .leading) {
+                            HStack(alignment: .center) {
+                                CharacterImageView(imageURLString: character.image)
+                                    .frame(width: 50, height: 50)
                                 Text(character.name)
                                     .font(.headline)
-                                Text("Species: \(character.species)")
-                                    .font(.subheadline)
                             }
                         }
                     }
